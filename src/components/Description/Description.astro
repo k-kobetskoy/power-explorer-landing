@@ -25,6 +25,7 @@ const installerUrl = `${releaseFiles}/${installerName}`;
         </a>
         <a href="https://github.com/k-kobetskoy/power-explorer-app" class="btn-secondary">Free & Open Source</a>
       </div>
+      <a href="https://github.com/k-kobetskoy/power-explorer-releases/releases/latest" class="github-link">Download from GitHub</a>
     </div>
     
     <div class="app-screenshot">
@@ -147,6 +148,19 @@ const installerUrl = `${releaseFiles}/${installerName}`;
   
   .btn-secondary:hover {
     background-color: var(--gray-800);
+  }
+
+  .github-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--gray-200);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .github-link:hover {
+    color: var(--accent-green);
   }
   
   .app-screenshot {
