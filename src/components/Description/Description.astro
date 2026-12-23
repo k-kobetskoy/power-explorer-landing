@@ -1,13 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import App from "../../images/App.png";
-
-const { url: releasePage } = await fetch("https://github.com/k-kobetskoy/power-explorer-releases/releases/latest");
-const releaseFiles = releasePage.replace("/releases/tag/", "/releases/download/");
-const updateManifest = await (await fetch(`${releaseFiles}/latest.yml`)).text();
-const installerName = updateManifest.match(/^path: (.+\.exe)\s*$/m)?.[1];
-if (!installerName) throw new Error(`No installer name in ${releaseFiles}/latest.yml`);
-const installerUrl = `${releaseFiles}/${installerName}`;
 ---
 
 <section class="description">
@@ -19,13 +12,12 @@ const installerUrl = `${releaseFiles}/${installerName}`;
       <p>A next-generation alternative <br> to Fetch XML Builder — lightning-fast, beautifully designed.</p>
       
       <div class="cta-buttons">
-        <a id="download-link" href={installerUrl} class="btn-primary">
+        <a href="/download/" class="btn-primary">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
           Download
         </a>
         <a href="https://github.com/k-kobetskoy/power-explorer-app" class="btn-secondary">Free & Open Source</a>
       </div>
-      <a href="https://github.com/k-kobetskoy/power-explorer-releases/releases/latest" class="github-link">Download from GitHub</a>
     </div>
     
     <div class="app-screenshot">
@@ -33,24 +25,6 @@ const installerUrl = `${releaseFiles}/${installerName}`;
     </div>
   </div>
 </section>
-
-<script>
-  const latestReleaseApi = "https://api.github.com/repos/k-kobetskoy/power-explorer-releases/releases/latest";
-
-  async function linkToLatestInstaller() {
-    const response = await fetch(latestReleaseApi);
-    if (!response.ok) return;
-
-    const release: { assets: { name: string; browser_download_url: string }[] } = await response.json();
-    const installer = release.assets.find(({ name }) => name.endsWith(".exe"));
-    if (installer) {
-      document.querySelector<HTMLAnchorElement>("#download-link")!.href = installer.browser_download_url;
-    }
-  }
-
-  // GitHub limits anonymous API calls per IP. On failure the link keeps the installer found at build time.
-  linkToLatestInstaller().catch(() => {});
-</script>
 
 <style>
   .description {
@@ -150,19 +124,6 @@ const installerUrl = `${releaseFiles}/${installerName}`;
     background-color: var(--gray-800);
   }
 
-  .github-link {
-    display: inline-block;
-    margin-top: 16px;
-    font-size: 14px;
-    color: var(--gray-200);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  .github-link:hover {
-    color: var(--accent-green);
-  }
-  
   .app-screenshot {
     position: relative;
     z-index: 1;

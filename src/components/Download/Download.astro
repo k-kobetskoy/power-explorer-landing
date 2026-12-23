@@ -1,0 +1,370 @@
+---
+import { releaseFileNames, repositoryUrl, type ReleaseFile } from "./releaseFiles";
+
+const chromeWebStoreUrl: string = "";
+const microsoftStoreUrl: string = "";
+
+// The redirect gives the version without the GitHub API, which limits anonymous calls per IP.
+const { url: latestReleasePage } = await fetch(`${repositoryUrl}/releases/latest`);
+const version = latestReleasePage.match(/\/releases\/tag\/([^/]+)$/)?.[1];
+if (!version) throw new Error(`No published release in ${repositoryUrl}`);
+
+const names = releaseFileNames(version);
+const fileUrl = (file: ReleaseFile) => `${repositoryUrl}/releases/download/${version}/${names[file]}`;
+
+const missingFiles = await Promise.all(
+  (Object.keys(names) as ReleaseFile[]).map(async (file) => {
+    const { ok } = await fetch(fileUrl(file), { method: "HEAD" });
+    return ok ? [] : [names[file]];
+  }),
+);
+if (missingFiles.flat().length) {
+  throw new Error(`Release ${version} in ${repositoryUrl} has no ${missingFiles.flat().join(", ")}`);
+}
+---
+
+<section class="download">
+  <div class="container">
+    <a href="/" class="home-link"><img src="/logo.svg" alt="" width="32" height="32" />PowerExplorer</a>
+    <h1>Download</h1>
+    <p class="phone-note">PowerExplorer runs on a computer. Open powerexplorer.net/download there to install it.</p>
+
+    <div class="notice">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div>
+        <h2>Windows and macOS will warn you on first launch</h2>
+        <p>PowerExplorer is a non-commercial project and has no paid code signing certificates. You can follow the steps below to get past the warning, or use {microsoftStoreUrl ? "the browser extension or, on Windows, the Microsoft Store version" : "the browser extension"} instead.</p>
+      </div>
+    </div>
+
+    <ul class="platforms" role="list">
+      <li class="platform" data-os="windows">
+        <div class="get">
+          <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Windows</h2>
+          <div class="actions">
+            <a href={fileUrl("windows")} data-file="windows" class="btn main" aria-label="Download .exe for Windows">Download .exe</a>
+            {microsoftStoreUrl && <a href={microsoftStoreUrl} class="btn">Microsoft Store</a>}
+          </div>
+        </div>
+        <div class="how">
+          <ol>
+            <li>Run the downloaded file.</li>
+            <li>If you see "Windows protected your PC", click <b>More info</b>, then <b>Run anyway</b>.</li>
+          </ol>
+          <p>Smart App Control in Windows 11 can block the file completely. In that case use the browser extension{microsoftStoreUrl && " or the Microsoft Store version"}.</p>
+        </div>
+      </li>
+      <li class="platform" data-os="mac">
+        <div class="get">
+          <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS</h2>
+          <div class="actions">
+            <a href={fileUrl("macArm64")} data-file="macArm64" class="btn main" aria-label="Apple silicon, download .dmg for macOS">Apple silicon</a>
+            <a href={fileUrl("macX64")} data-file="macX64" class="btn main" aria-label="Intel, download .dmg for macOS">Intel</a>
+          </div>
+          <p>Not sure? See Apple menu &gt; About This Mac.</p>
+        </div>
+        <div class="how">
+          <ol>
+            <li>Open the .dmg file and move Power Explorer to Applications.</li>
+            <li>Open the app. macOS blocks it: close the message.</li>
+            <li>Go to <b>System Settings &gt; Privacy &amp; Security</b>, click <b>Open Anyway</b> and confirm.</li>
+          </ol>
+        </div>
+      </li>
+      <li class="platform" data-os="extension">
+        <div class="get">
+          <h2><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></svg>Browser extension</h2>
+          <div class="actions">
+            {chromeWebStoreUrl
+              ? <a href={chromeWebStoreUrl} class="btn main">Chrome Web Store</a>
+              : <a href={fileUrl("extension")} data-file="extension" class="btn main" aria-label="Download .zip of the browser extension">Download .zip</a>}
+          </div>
+          <p>For Chrome and Edge.</p>
+        </div>
+        <div class="how">
+          {chromeWebStoreUrl
+            ? <p>Install it from the store page. There is no file to download or unzip.</p>
+            : <ol>
+                <li>Unzip the file and keep the folder: the browser runs the extension from it.</li>
+                <li>Open <code>chrome://extensions</code> or <code>edge://extensions</code> and turn on <b>Developer mode</b>.</li>
+                <li>Click <b>Load unpacked</b> and select the folder.</li>
+              </ol>}
+        </div>
+      </li>
+    </ul>
+
+    <div class="links">
+      <a href={`${repositoryUrl}/releases/latest`}>All files on GitHub</a>
+      <a href={repositoryUrl}>Source code</a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const ua = navigator.userAgent;
+    const iPad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    document.querySelector(".download").dataset.visitor =
+      /Android|iPhone|iPad|iPod/.test(ua) || iPad ? "phone"
+      : /Macintosh/.test(ua) ? "mac"
+      : /Linux|CrOS/.test(ua) ? "extension"
+      : "windows";
+  })();
+</script>
+
+<script>
+  import { latestReleaseApi, releaseFileNames, type ReleaseFile } from "./releaseFiles";
+
+  async function linkToLatestRelease() {
+    const response = await fetch(latestReleaseApi);
+    if (!response.ok) return;
+
+    const release: { tag_name: string; assets: { name: string; browser_download_url: string }[] } = await response.json();
+    const names = releaseFileNames(release.tag_name);
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>("a[data-file]"), (link) => ({
+      link,
+      asset: release.assets.find(({ name }) => name === names[link.dataset.file as ReleaseFile]),
+    }));
+    // All or none, so the page never mixes two versions.
+    if (links.every(({ asset }) => asset)) {
+      links.forEach(({ link, asset }) => (link.href = asset!.browser_download_url));
+    }
+  }
+
+  // GitHub limits anonymous API calls per IP. On failure the links keep the files found at build time.
+  linkToLatestRelease().catch(() => {});
+</script>
+
+<style>
+  .download {
+    background: url("/description-texture.svg") repeat, url("/Background1.jpg") center / cover, var(--gray-900);
+    color: var(--white);
+    padding: 40px 0 80px;
+  }
+
+  .container {
+    max-width: 960px;
+  }
+
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--white);
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .home-link img {
+    width: 32px;
+    height: 32px;
+  }
+
+  h1 {
+    font-size: 48px;
+    line-height: 1.1;
+    margin: 40px 0 24px;
+  }
+
+  h2 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  p, li {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--gray-200);
+  }
+
+  b {
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 14px;
+    color: var(--white);
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--gray-200);
+  }
+
+  .phone-note {
+    display: none;
+    margin-bottom: 24px;
+  }
+
+  .download[data-visitor="phone"] .phone-note {
+    display: block;
+  }
+
+  .notice, .platforms {
+    background-color: var(--gray-800);
+    border: 1px solid var(--gray-700);
+    border-radius: 12px;
+  }
+
+  .notice {
+    display: flex;
+    gap: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+  }
+
+  .notice .icon {
+    margin-top: 2px;
+    color: var(--accent-orange);
+  }
+
+  .notice p {
+    margin-top: 4px;
+    max-width: 75ch;
+  }
+
+  .platforms {
+    list-style: none;
+  }
+
+  .platform {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 32px;
+    padding: 24px;
+  }
+
+  .platform + .platform {
+    border-top: 1px solid var(--gray-700);
+  }
+
+  .platform h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .get p {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .how ol {
+    padding-left: 20px;
+  }
+
+  .how ol li + li {
+    margin-top: 4px;
+  }
+
+  .how ol + p {
+    margin-top: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: var(--gray-700);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--accent-green);
+  }
+
+  /* Without JavaScript there is no data-visitor, and Windows is highlighted. */
+  .download:not([data-visitor]) [data-os="windows"] .main,
+  .download[data-visitor="windows"] [data-os="windows"] .main,
+  .download[data-visitor="mac"] [data-os="mac"] .main,
+  .download[data-visitor="extension"] [data-os="extension"] .main {
+    background-color: var(--accent-green);
+    color: var(--gray-900);
+  }
+
+  .download:not([data-visitor]) [data-os="windows"] .main:hover,
+  .download[data-visitor="windows"] [data-os="windows"] .main:hover,
+  .download[data-visitor="mac"] [data-os="mac"] .main:hover,
+  .download[data-visitor="extension"] [data-os="extension"] .main:hover {
+    background-color: #add871;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent-green);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 24px;
+  }
+
+  .links a {
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--gray-200);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .links a:hover {
+    color: var(--accent-green);
+  }
+
+  @media (max-width: 768px) {
+    .download {
+      padding: 24px 0 60px;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin: 32px 0 20px;
+    }
+
+    .notice {
+      padding: 16px;
+    }
+
+    .platform {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 20px 16px;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .btn {
+      flex: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: none;
+    }
+  }
+</style>
