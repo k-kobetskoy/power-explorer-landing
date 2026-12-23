@@ -29,6 +29,9 @@ The whole interface is new, with a light and a dark theme. It can also follow th
 
 Build aggregate queries in the same forms as the rest of the query. Group by a column, then count, sum, average or take the smallest and largest value without writing XML.
 
+![Accounts grouped by industry with a count and total revenue](../../images/home/totals.webp)
+*Accounts by industry: a count and the total revenue.*
+
 ### Operators that fit the column
 
 The operator list follows the column type. Lookups, date-only columns, multi-select choices and hierarchies each get the operators that work for them.
@@ -40,6 +43,9 @@ A condition can compare a column with another column instead of a typed value, f
 ### Checks before you run
 
 Unknown tables and columns, wrong value formats, alias clashes and combinations Dataverse rejects are marked before the query is sent. When Execute is off, it tells you why.
+
+![Two errors marked in the query, and a tooltip on Execute that lists them](../../images/home/checks.webp)
+*A wrong column name and a wrong value. The tooltip on Execute lists both.*
 
 ### Name hints in the XML editor
 

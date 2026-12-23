@@ -31,3 +31,5 @@ Text of the post. Start headings with `##`.
 ```
 
 All five fields are required. The newest date comes first, on the home page too, and the sitemap picks the post up by itself.
+
+To show an image that `src/images/home/` already has, link to it (`../../images/home/totals.webp`) and do not copy it: Astro merges identical files, and a copy can remove the original from the built home page.
