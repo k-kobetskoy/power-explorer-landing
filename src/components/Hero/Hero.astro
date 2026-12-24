@@ -1,33 +1,21 @@
 ---
 import { repositoryUrl } from "../Download/releaseFiles";
 import hero from "../../images/home/hero.webp";
-
-const platforms = [
-  { os: "windows", anchor: "windows", name: "Windows", note: "Installer" },
-  { os: "mac", anchor: "mac", name: "macOS", note: "Apple silicon and Intel" },
-  { os: "extension", anchor: "extension", name: "Chrome and Edge", note: "Extension" },
-];
 ---
 
 <section class="hero">
   <div class="wrap">
-    <h1>One query builder. Three&nbsp;platforms.</h1>
-    <p class="lead">PowerExplorer builds FetchXML queries for Microsoft Dataverse as a tree. It is a free alternative to FetchXML&nbsp;Builder.</p>
-    <ul class="stops" role="list">
-      {platforms.map(({ os, anchor, name, note }) => (
-        <li>
-          <a data-os={os} href={`/download/#${anchor}`}>
-            <span><b>{name}</b><small>{note}</small></span>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>
-          </a>
-        </li>
-      ))}
-      <li aria-hidden="true" style="margin:0">
-        <svg class="lines wide" width="248" height="276" viewBox="0 0 248 276"><path class="windows" pathLength="1" d="M-12 42H48Q66 42 79 55L136 112Q149 125 167 125H260"/><path class="mac" pathLength="1" d="M-12 138H48Q57 138 64 143Q71 149 82 149H260"/><path class="extension" pathLength="1" d="M-12 234H30Q48 234 61 221L96 186Q109 173 127 173H260"/></svg>
-        <svg class="lines narrow" width="50" height="420" viewBox="0 0 50 420"><path class="windows" pathLength="1" d="M0 31H16Q40 31 40 55V420"/><path class="mac" pathLength="1" d="M0 103H14Q27 103 27 118V420"/><path class="extension" pathLength="1" d="M0 175H4Q14 175 14 186V420"/></svg>
-      </li>
-    </ul>
-    <p class="links"><a href={repositoryUrl}>Source on GitHub</a></p>
+    <div class="hero-text">
+      <h1>One query builder. Three&nbsp;platforms.</h1>
+      <p class="lead">PowerExplorer builds FetchXML queries for Microsoft Dataverse as a tree. It is a free alternative to FetchXML&nbsp;Builder.</p>
+      <a class="btn accent big" href="/download/">Download</a>
+      <ul class="runs-on" role="list" aria-label="Runs on">
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span class="sr-only">Windows</span></li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="sr-only">macOS</span></li>
+        <li><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></svg><span class="sr-only">Chrome and Edge</span></li>
+      </ul>
+      <p class="links"><a href={repositoryUrl}>Source on GitHub</a></p>
+    </div>
     <div class="shot">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <img src={hero.src} width={hero.width} height={hero.height} alt="PowerExplorer: the query tree on the left, the result table on the right" fetchpriority="high" />

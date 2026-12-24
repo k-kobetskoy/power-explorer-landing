@@ -1,7 +1,5 @@
 ---
 import { getPosts, postUrl } from "../Blog/posts";
-import treeXml from "../../images/home/tree-xml.webp";
-import treeXmlNarrow from "../../images/home/tree-xml-m.webp";
 import checks from "../../images/home/checks.webp";
 import manyToMany from "../../images/home/many-to-many.webp";
 import totals from "../../images/home/totals.webp";
@@ -13,14 +11,9 @@ const [latestPost] = await getPosts();
 
 <section class="features route wrap" id="features">
   <div class="stop">
-    <h2>Tree and XML are one query</h2>
-    <p>Change a node and the XML follows. Edit the XML, press Parse, and the tree follows. The editor marks the lines of the node you selected.</p>
-    <div class="shot">
-      <picture>
-        <source media="(max-width: 700px)" srcset={treeXmlNarrow.src} width={treeXmlNarrow.width} height={treeXmlNarrow.height} />
-        <img src={treeXml.src} width={treeXml.width} height={treeXml.height} alt="A linked table selected in the tree and its lines marked in the XML editor" loading="lazy" />
-      </picture>
-    </div>
+    <h2>Read the answer your way</h2>
+    <p>Formatted or raw values in the table, and the full JSON answer one click away.</p>
+    <div class="shot pan"><img src={json.src} width={json.width} height={json.height} alt="The result table with the raw JSON panel open next to it" loading="lazy" /></div>
   </div>
   <div class="stop duo">
     <div>
@@ -47,11 +40,6 @@ const [latestPost] = await getPosts();
       <p>A node that is off stays in the query as a comment and is not sent. Undo and redo are there if you change your mind.</p>
     </div>
     <div class="shot"><img src={off.src} width={off.width} height={off.height} alt="A condition that is off: grey in the tree, with a Turn on button in the form" loading="lazy" /></div>
-  </div>
-  <div class="stop">
-    <h2>Read the answer your way</h2>
-    <p>Formatted or raw values in the table, and the full JSON answer one click away.</p>
-    <div class="shot pan"><img src={json.src} width={json.width} height={json.height} alt="The result table with the raw JSON panel open next to it" loading="lazy" /></div>
   </div>
   <div class="stop news">
     <h2>News</h2>

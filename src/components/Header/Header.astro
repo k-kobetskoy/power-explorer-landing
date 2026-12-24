@@ -14,6 +14,6 @@ const currentIn = (section: string) => {
     <a class="wide-only" href="/#features">Features</a>
     <a href="/blog/" aria-current={currentIn("/blog/")}>Blog</a>
     <a class="wide-only" href={repositoryUrl}>GitHub</a>
-    <a class="get-app" href="/download/" aria-current={currentIn("/download/")}>Download</a>
+    {pathname !== "/" && <a class="get-app" href="/download/" aria-current={currentIn("/download/")}>Download</a>}
   </nav>
 </header>
