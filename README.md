@@ -1,47 +1,35 @@
-# Astro Starter Kit: Minimal
+# powerexplorer.net
 
-```sh
-npm create astro@latest -- --template minimal
+The landing page of [PowerExplorer](https://github.com/k-kobetskoy/power-explorer-app), built with Astro.
+
+| Command | Action |
+| :-- | :-- |
+| `npm ci` | Install dependencies |
+| `npm run dev` | Start the site at `localhost:4321` |
+| `npm run build` | Build the site into `dist/` |
+| `npm run preview` | Serve the built site |
+
+The build reads the latest release of the app from GitHub. It fails when there is no published release, or when the release lacks one of the files listed in `src/components/Download/releaseFiles.ts`.
+
+## Adding a blog post
+
+Add one Markdown file to `src/content/blog/` and put its images in a folder next to it. The file name is the address of the post: `release-0-0-4.md` becomes `/blog/release-0-0-4/`. Use only lower case letters, digits and hyphens.
+
+```markdown
+---
+title: "The title of the post"
+description: "One or two sentences. Shown in the list, on the home page and in search results."
+date: 2026-12-23
+image: ./release-0-0-4/extension.webp
+imageAlt: "What the image shows"
+---
+
+Text of the post. Start headings with `##`.
+
+![What the image shows](./release-0-0-4/extension.webp)
+*A caption, in italics on the line right under the image.*
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/minimal)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/minimal)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/minimal/devcontainer.json)
+All five fields are required. The newest date comes first, on the home page too, and the sitemap picks the post up by itself.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+To show an image that `src/images/home/` already has, link to it (`../../images/home/totals.webp`) and do not copy it: Astro merges identical files, and a copy can remove the original from the built home page.

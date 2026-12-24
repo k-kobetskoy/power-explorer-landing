@@ -1,0 +1,19 @@
+---
+import { repositoryUrl } from "../Download/releaseFiles";
+
+const { pathname } = Astro.url;
+const currentIn = (section: string) => {
+  if (!pathname.startsWith(section)) return undefined;
+  return pathname.replace(/\/?$/, "/") === section ? "page" : "true";
+};
+---
+
+<header class="wrap">
+  <nav class="head" aria-label="Main">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="38" height="23" />PowerExplorer</a>
+    <a class="wide-only" href="/#features">Features</a>
+    <a href="/blog/" aria-current={currentIn("/blog/")}>Blog</a>
+    <a class="wide-only" href={repositoryUrl}>GitHub</a>
+    {pathname !== "/" && <a class="get-app" href="/download/" aria-current={currentIn("/download/")}>Download</a>}
+  </nav>
+</header>

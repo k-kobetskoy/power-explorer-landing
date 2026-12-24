@@ -1,16 +1,17 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero/Hero.astro';
-import Description from '../components/Description/Description.astro';
+import Platforms from '../components/Platforms/Platforms.astro';
 import Features from '../components/Features/Features.astro';
-import Footer from '../components/Footer/Footer.astro';
 ---
 
-<Layout title="PowerExplorer - Modern alternative of a popular Fetch XML Builder tool">
-	<main>
+<Layout
+	title="PowerExplorer: visual FetchXML query builder for Dataverse"
+	description="A free visual FetchXML query builder for Microsoft Dataverse on Windows, macOS, Chrome and Edge. An alternative to FetchXML Builder."
+>
+	<main id="main">
 		<Hero />
-		<Description />
+		<Platforms />
 		<Features />
 	</main>
-	<Footer />
 </Layout>

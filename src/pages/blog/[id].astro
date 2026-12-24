@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, isoDate, longDate } from '../../components/Blog/posts';
+
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={`${post.data.title} | PowerExplorer`} description={post.data.description} type="article">
+	<main id="main" class="article wrap">
+		<article>
+			<header class="article-head">
+				<a class="back" href="/blog/">All posts</a><br />
+				<time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time>
+				<h1>{post.data.title}</h1>
+			</header>
+			<div class="prose route">
+				<Content />
+			</div>
+			<div class="article-end">
+				<a class="btn accent" href="/download/">Download PowerExplorer</a>
+				<a href="/blog/">All posts</a>
+			</div>
+		</article>
+	</main>
+</Layout>

@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import { getPosts, isoDate, longDate, postUrl } from '../../components/Blog/posts';
+import { repositoryUrl } from '../../components/Download/releaseFiles';
+
+const posts = await getPosts();
+---
+
+<Layout
+	title="Blog | PowerExplorer"
+	description="Release notes and news about PowerExplorer, a visual FetchXML query builder for Microsoft Dataverse."
+>
+	<main id="main" class="blog wrap">
+		<h1>Blog</h1>
+		<p class="intro">Release notes and news about PowerExplorer.</p>
+		<ul class="posts route" role="list">
+			{posts.map((post, index) => (
+				<li class="post stop">
+					<a href={postUrl(post)}>
+						<time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time>
+						<h2>{post.data.title}</h2>
+						<p>{post.data.description}</p>
+						{index === 0 && (
+							<div class="shot pan"><Image src={post.data.image} alt={post.data.imageAlt} loading="eager" /></div>
+						)}
+					</a>
+				</li>
+			))}
+			<li class="last stop">
+				<p>New versions are announced here. All files are in the <a href={`${repositoryUrl}/releases`}>releases on GitHub</a>.</p>
+			</li>
+		</ul>
+	</main>
+</Layout>
