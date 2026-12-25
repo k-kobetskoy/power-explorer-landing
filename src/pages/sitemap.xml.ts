@@ -8,6 +8,7 @@ export const GET: APIRoute = async ({ site }) => {
     { path: '/', lastmod: newest, changefreq: 'weekly', priority: '1.0' },
     { path: '/download/', lastmod: '2026-12-23', changefreq: 'weekly', priority: '0.8' },
     { path: '/blog/', lastmod: newest, changefreq: 'weekly', priority: '0.6' },
+    { path: '/privacy/', lastmod: '2026-12-24', changefreq: 'yearly', priority: '0.3' },
     ...posts.map((post) => ({ path: postUrl(post), lastmod: isoDate(post.data.date), changefreq: 'yearly', priority: '0.5' })),
   ];
 
