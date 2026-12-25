@@ -16,6 +16,7 @@
   --ring-border: 6px;
   --line: 8px;
   --rail: 96px;
+  --head-height: 76px;
   --display: "Red Hat Display", system-ui, sans-serif;
   --body: "Red Hat Text", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
@@ -23,7 +24,7 @@
 
 /* 2. Base */
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
-html { background: var(--ground); color: var(--text); color-scheme: dark; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+html { background: var(--ground); color: var(--text); color-scheme: dark; overflow-x: clip; scroll-padding-top: var(--head-height); -webkit-text-size-adjust: 100%; }
 body { font: 400 18px/1.55 var(--body); overflow-x: clip; }
 h1, h2, h3 { font-family: var(--display); font-weight: 500; text-wrap: balance; }
 h1 { font-size: clamp(34px, 11vw, 72px); line-height: 1.06; letter-spacing: -.025em; }
@@ -43,8 +44,11 @@ a:hover { text-decoration-color: var(--accent); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 3. Header and footer */
-.head { display: flex; align-items: center; gap: 32px; height: 76px; font-size: 16px; }
+.site-head { position: sticky; top: 0; z-index: 9; height: var(--head-height); border-bottom: 1px solid var(--rule); background: var(--ground); }
+.head { display: flex; align-items: center; gap: 32px; height: 100%; font-size: 16px; }
 .head a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+/* Without this, focusing a header link scrolls the page up to escape scroll-padding-top. */
+.head a { scroll-margin-top: calc(-1 * var(--head-height)); }
 .head a:hover, .head a[aria-current] { color: var(--text); }
 .head a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
 .head .brand { gap: 12px; margin-right: auto; font: 500 20px var(--display); color: var(--text); }
@@ -115,7 +119,7 @@ a:hover { text-decoration-color: var(--accent); }
 .download h1, .blog h1 { padding-top: 40px; font-size: clamp(40px, 6vw, 60px); }
 .phone-note { display: none; margin-top: 16px; }
 [data-visitor="phone"] .phone-note { display: block; }
-.notice-title { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 24px; border-radius: 16px 16px 0 0; background: var(--panel); font: 500 20px/1.3 var(--display); letter-spacing: -.01em; }
+.notice-title { position: sticky; top: var(--head-height); z-index: 5; display: flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 24px; border-radius: 16px 16px 0 0; background: var(--panel); font: 500 20px/1.3 var(--display); letter-spacing: -.01em; }
 .notice-title svg { flex: none; color: var(--accent); }
 .notice-text { max-width: none; padding: 0 24px 20px 58px; border-radius: 0 0 16px 16px; background: var(--panel); font-size: 17px; }
 .platforms { margin-top: 40px; padding-left: 72px; list-style: none; }
@@ -123,7 +127,8 @@ a:hover { text-decoration-color: var(--accent); }
 .platform { display: grid; grid-template-columns: 300px 1fr; gap: 32px; padding: 28px 24px; border-radius: 16px; scroll-margin-top: 72px; }
 .platform + .platform { margin-top: 12px; }
 .platform::before { left: -72px; top: 30px; border-color: var(--track); }
-.platform:first-child { scroll-margin-top: min(400px, 50vh); }
+/* scroll-padding-top on html already adds the header height. */
+.platform:first-child { scroll-margin-top: calc(min(400px, 50vh) - var(--head-height)); }
 .platform:target { background: var(--panel); }
 .platform h2 { display: flex; align-items: center; gap: 12px; font-size: 24px; line-height: 32px; letter-spacing: -.01em; }
 .platform h2 svg { color: var(--muted); }
@@ -235,7 +240,7 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
   .prose h2::before { top: 4px; }
 }
 @media (max-width: 700px) {
-  .head { gap: 18px; height: 64px; font-size: 15px; }
+  .head { gap: 18px; font-size: 15px; }
   .head .brand { gap: 8px; font-size: 18px; }
   .head .brand img { width: 30px; }
   .head .wide-only { display: none; }
@@ -253,7 +258,7 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
   .prose pre { padding: 16px; font-size: 14px; }
 }
 @media (max-width: 700px) {
-  :root { --ring: 20px; --ring-border: 5px; --line: 6px; --rail: 36px; }
+  :root { --ring: 20px; --ring-border: 5px; --line: 6px; --rail: 36px; --head-height: 64px; }
   .stop::before, .prose h2::before { top: 7px; }
   .features .duo::before, .features .side::before { top: 4px; }
   .platforms { padding-left: 32px; }
