@@ -9,7 +9,7 @@ import Layout from '../layouts/Layout.astro';
 	<main id="main" class="article wrap">
 		<article>
 			<header class="article-head">
-				<time datetime="2026-12-24">Last updated 24 December 2026</time>
+				<time datetime="2026-12-25">Last updated 25 December 2026</time>
 				<h1>Privacy policy</h1>
 			</header>
 			<div class="prose route">
@@ -37,7 +37,7 @@ import Layout from '../layouts/Layout.astro';
 				<ul>
 					<li><strong>Gone when you close the browser:</strong> the token that keeps you signed in. It is held in memory only, and it is also removed when the extension is reloaded, updated or turned off. Short-lived access tokens stay in the memory of the open page.</li>
 					<li><strong>Kept after you close the browser:</strong> your account ID, name and sign-in name, the environments of your tabs and up to six recent environments, your open tabs with their query text, and your settings. Clearing browsing data does not remove these.</li>
-					<li><strong>Browser cache:</strong> the extension does not save query results itself. The browser can still keep copies of the answers from Dataverse in its cache on your disk, together with the request addresses, which contain your query.</li>
+					<li><strong>Browser cache:</strong> the extension does not save query results itself. It also tells the browser not to store the answers from Dataverse, or the request addresses that contain your query, in its cache on your disk.</li>
 				</ul>
 
 				<h2>Desktop app</h2>
@@ -47,7 +47,7 @@ import Layout from '../layouts/Layout.astro';
 					<li><strong>Accounts and environments:</strong> the account ID, name, sign-in name and environment of each tab, and up to six recent environments, in the file <code>power-explorer-settings.json</code>. This file is not encrypted.</li>
 					<li><strong>Tabs and settings:</strong> your open tabs with their query text, and your settings, in the app's own browser storage. They are not encrypted.</li>
 					<li><strong>Log:</strong> the files <code>main.log</code> and <code>main.old.log</code> record times, what the app did and error codes. The app is written to keep names, email addresses, environment addresses, tokens and queries out of them, and it does not send them anywhere. They are in the <code>logs</code> folder inside the data folder on Windows, and in <code>~/Library/Logs/Power Explorer</code> on macOS.</li>
-					<li><strong>Cache:</strong> the app does not save query results itself. The browser engine inside it can still keep copies of the answers from Dataverse in the data folder, together with the request addresses, which contain your query.</li>
+					<li><strong>Cache:</strong> the app does not save query results itself. It also tells the browser engine inside it not to store the answers from Dataverse, or the request addresses that contain your query, in the cache in the data folder. At every start the app empties that cache, which removes copies that earlier versions left there.</li>
 				</ul>
 
 				<h2>How to delete your data</h2>
@@ -58,7 +58,7 @@ import Layout from '../layouts/Layout.astro';
 				</ul>
 				<p>To delete everything:</p>
 				<ul>
-					<li><strong>Extension:</strong> remove it from your browser. This deletes what it stored. To remove cached answers too, clear "Cached images and files" in the browser.</li>
+					<li><strong>Extension:</strong> remove it from your browser. This deletes what it stored.</li>
 					<li><strong>Desktop app:</strong> uninstalling does not delete your data. Quit the app and delete its data folder, and on macOS also <code>~/Library/Logs/Power Explorer</code>.</li>
 				</ul>
 
