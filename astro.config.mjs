@@ -16,7 +16,7 @@ const codeTheme = {
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://powerexplorer.net',
+  site: 'https://www.powerexplorer.net',
   markdown: {
     shikiConfig: { theme: codeTheme },
   },
