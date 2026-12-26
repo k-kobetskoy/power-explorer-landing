@@ -37,7 +37,7 @@ const structuredData = {
   "description": description,
   "url": canonicalURL,
   "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Windows, macOS, Chrome, Edge",
+  "operatingSystem": "Chrome, Edge, Windows, macOS",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -100,16 +100,16 @@ const structuredData = {
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
-    <!-- In the head, so the buttons of the visitor's system are highlighted from the first paint -->
+    <!-- In the head, so the text for the visitor's browser is there from the first paint -->
     <script is:inline>
       (() => {
         const ua = navigator.userAgent;
         const iPad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
         document.documentElement.dataset.visitor =
           /Android|iPhone|iPad|iPod/.test(ua) || iPad ? "phone"
-          : /Macintosh/.test(ua) ? "mac"
-          : /Linux|CrOS/.test(ua) ? "extension"
-          : "windows";
+          : /Edg\//.test(ua) ? "edge"
+          : /Chrome\//.test(ua) ? "chrome"
+          : "unsupported";
       })();
     </script>
   </head>

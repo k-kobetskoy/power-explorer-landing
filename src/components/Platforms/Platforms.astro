@@ -1,8 +1,13 @@
-<section class="where wrap">
-  <h2>The same app at every stop</h2>
-  <ul class="three" role="list">
-    <li>Windows</li>
-    <li>macOS</li>
-    <li>Chrome and Edge</li>
+---
+import Icon from "../Icons/Icon.astro";
+import { chromeWebStoreUrl } from "../Download/releaseFiles";
+---
+
+<section class="systems wrap">
+  <h2 class="sr-only">Where it runs</h2>
+  <ul class="strip" role="list">
+    <li class="extension"><a href={chromeWebStoreUrl}><Icon name="chrome" size={32} />Chrome and Edge<small>Chrome Web Store</small></a></li>
+    <li><a href="/download/#windows"><Icon name="windows" size={22} />Windows</a></li>
+    <li><a href="/download/#mac"><Icon name="apple" size={22} />macOS</a></li>
   </ul>
 </section>

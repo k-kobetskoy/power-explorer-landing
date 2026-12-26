@@ -1,0 +1,10 @@
+---
+interface Props {
+  desktopHref?: string;
+}
+
+const { desktopHref } = Astro.props;
+---
+
+<p class="visitor-note phone">PowerExplorer runs on a computer. Open powerexplorer.net there to install it.</p>
+<p class="visitor-note unsupported">The extension needs Chrome or Edge. {desktopHref ? <a href={desktopHref}>The desktop app</a> : "The desktop app"} works without them.</p>
