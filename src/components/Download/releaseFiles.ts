@@ -7,7 +7,6 @@ export function releaseFileNames(version: string) {
     windows: `Power-Explorer-Setup-${version}.exe`,
     macArm64: `Power-Explorer-${version}-mac-arm64.dmg`,
     macX64: `Power-Explorer-${version}-mac-x64.dmg`,
-    extension: `Power-Explorer-${version}-extension.zip`,
   };
 }
 
