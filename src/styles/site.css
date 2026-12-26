@@ -5,17 +5,12 @@
   --panel: #192023;       /* cards, buttons */
   --panel-hover: #20292c;
   --rule: #2b3438;        /* decorative borders and dividers */
-  --track: #647176;       /* route lines and button outlines, 3.6:1 on the page */
+  --track: #647176;       /* button outlines and link underlines, 3.6:1 on the page */
   --text: #eef2f0;
   --muted: #a3aeb0;
   --accent: #76c57a;
   --accent-hover: #8bd38f;
   --on-accent: #0c1113;
-  /* Route line. Text starts at --rail, the line runs through the middle of the rings. */
-  --ring: 28px;
-  --ring-border: 6px;
-  --line: 8px;
-  --rail: 96px;
   --head-height: 76px;
   --display: "Red Hat Display", system-ui, sans-serif;
   --body: "Red Hat Text", system-ui, sans-serif;
@@ -65,13 +60,6 @@ a:hover { text-decoration-color: var(--accent); }
 .foot .icon { justify-content: center; width: 44px; margin-inline: -10px; opacity: .8; }
 .foot .icon:hover { opacity: 1; }
 .foot .icon img { width: 20px; }
-
-/* 4. Route line: a vertical track with stations, on the home page, blog and privacy */
-.route { position: relative; padding-left: var(--rail); list-style: none; }
-.route::before { content: ""; position: absolute; left: calc((var(--ring) - var(--line)) / 2); top: 20px; bottom: 0; width: var(--line); border-radius: var(--line); background: var(--accent); }
-.stop { position: relative; }
-.stop::before, .prose h2::before { content: ""; position: absolute; width: var(--ring); height: var(--ring); border: var(--ring-border) solid var(--accent); border-radius: 50%; background: var(--ground); }
-.stop::before { left: calc(-1 * var(--rail)); top: 12px; }
 
 /* 5. Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--track); border-radius: 22px; background: var(--panel); color: var(--text); font-size: 16px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color .15s, border-color .15s; }
@@ -125,16 +113,23 @@ a:hover { text-decoration-color: var(--accent); }
 .strip small { margin-left: auto; font: 400 16px var(--body); letter-spacing: 0; color: var(--muted); text-decoration: underline; text-decoration-color: var(--track); }
 .strip a:hover small { text-decoration-color: var(--accent); }
 .features { margin-top: 140px; scroll-margin-top: 32px; }
-.features .stop { padding-bottom: 112px; }
-.features .duo::before, .features .side::before { top: 3px; }
-.features .stop > p { max-width: 620px; margin: 14px 0 36px; }
+.feature + .feature { margin-top: 120px; }
+.feature > p { max-width: 620px; margin: 14px 0 36px; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 .duo p { min-height: 84px; margin: 12px 0 28px; }
-.side { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; align-items: start; }
+.side { display: grid; grid-template-columns: 1fr min(54%, 648px); gap: 56px; align-items: start; }
 .side p { margin-top: 14px; }
-.features .news { padding-bottom: 0; }
-.news .post-title { margin-top: 24px; font-size: clamp(24px, 2.6vw, 32px); }
-.features .news > p { margin: 10px 0 18px; }
+.news { margin-top: 140px; }
+.news-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 16px; }
+.news-head h2 { font-size: 32px; }
+.news-head a { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; }
+.log { padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
+.log li { border-top: 1px solid var(--rule); }
+.log a { display: grid; grid-template-columns: 200px 1fr; gap: 6px 32px; padding: 24px 0; text-decoration: none; }
+.log time { font-size: 16px; line-height: 28px; color: var(--muted); }
+.log h3 { font-size: 22px; line-height: 28px; }
+.log p { max-width: 700px; margin-top: 6px; font-size: 17px; }
+.log a:hover h3 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* 8. Download */
 .download h1, .blog h1 { padding-top: 40px; font-size: clamp(40px, 6vw, 60px); }
@@ -168,10 +163,9 @@ a:hover { text-decoration-color: var(--accent); }
 
 /* 9. Blog list */
 .blog .intro { margin-top: 16px; font-size: 21px; }
-.posts { margin-top: 64px; }
-.post { padding-bottom: 72px; }
-/* The ring is level with the date. */
-.posts .post::before { top: calc(16px - var(--ring) / 2); }
+.posts { margin-top: 56px; padding: 0; list-style: none; }
+.post { padding-bottom: 56px; }
+.post + .post { padding-top: 32px; padding-bottom: 32px; border-top: 1px solid var(--rule); }
 .post time, .article-head time { font-size: 16px; color: var(--muted); }
 .post a { display: block; border-radius: 12px; text-decoration: none; }
 .post a:hover h2 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
@@ -180,22 +174,17 @@ a:hover { text-decoration-color: var(--accent); }
 .post:first-child h2 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.1; }
 .post .shot { height: 420px; margin-top: 28px; }
 .post a:hover .shot { border-color: var(--accent); }
-.last { padding-bottom: 0; }
-.last::before { z-index: 1; border-color: var(--track); }
-/* Hides the track below the last ring when the text wraps. */
-.last::after { content: ""; position: absolute; left: calc(-1 * var(--rail)); top: 24px; bottom: 0; width: var(--ring); background: var(--ground); }
-.last p { padding-top: 10px; }
-.last a { color: var(--text); }
+.posts-note { padding-top: 32px; border-top: 1px solid var(--rule); font-size: 16px; }
+.posts-note a { color: var(--text); }
 
 /* 10. Article */
-.article-head { padding: 40px 0 48px var(--rail); }
+.article-head { padding: 40px 0 48px; }
 .article-head h1 { max-width: 900px; margin-top: 10px; font-size: clamp(34px, 5vw, 56px); }
 .article-head .back { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 12px; font-size: 16px; color: var(--muted); }
 .prose > * { max-width: 700px; }
 .prose p, .prose li { color: #cdd5d4; line-height: 1.65; }
 .prose > * + * { margin-top: 20px; }
-.prose .stop-h, .prose h2 { position: relative; margin-top: 64px; font-size: clamp(28px, 3.2vw, 36px); }
-.prose h2::before { left: calc(-1 * var(--rail)); top: 6px; }
+.prose h2 { margin-top: 64px; font-size: clamp(28px, 3.2vw, 36px); }
 .prose h3 { margin-top: 40px; font-size: 24px; }
 .prose h2 + *, .prose h3 + * { margin-top: 14px; }
 .prose h2 + h3 { margin-top: 32px; }
@@ -221,7 +210,7 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
 .prose hr { height: 1px; border: 0; background: var(--rule); }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 16px; }
 .prose th, .prose td { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--rule); text-align: left; }
-.article-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin: 56px 0 0 var(--rail); }
+.article-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 56px; }
 /* Used by the code theme in astro.config.mjs */
 :root { --code-text: #cdd5d4; --code-comment: #7f8b8e; }
 
@@ -229,7 +218,6 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
 
 /* 12. Below 1000px: one column */
 @media (max-width: 999px) {
-  :root { --ring: 26px; --rail: 52px; }
   body { font-size: 17px; }
   .wrap { width: calc(100% - 40px); }
   .hero h1 { font-size: clamp(34px, 11vw, 66px); }
@@ -243,21 +231,19 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
   .strip li:nth-child(2) { border-left: 0; }
   .strip li + li a { min-height: 72px; padding: 0 24px; }
   .features { margin-top: 88px; }
-  .features .stop { padding-bottom: 72px; }
-  .features .stop > p { margin: 12px 0 24px; }
-  .stop::before { top: 6px; }
-  .features .duo::before, .features .side::before { top: 2px; }
+  .feature + .feature { margin-top: 72px; }
+  .feature > p { margin: 12px 0 24px; }
   .side { grid-template-columns: 1fr; gap: 24px; }
+  .news { margin-top: 88px; }
   .foot { margin-top: 80px; }
   .extension-card { grid-template-columns: 1fr; padding: 28px 24px; }
   .desktop { margin-top: 64px; }
   .platform { grid-template-columns: 1fr; gap: 16px; padding: 28px 16px; scroll-margin-top: 88px; }
   .download .links { margin-left: 16px; }
   .posts { margin-top: 44px; }
-  .post { padding-bottom: 56px; }
+  .post { padding-bottom: 40px; }
   .post .shot { height: auto; aspect-ratio: 16 / 10; }
-  .article-head { padding: 24px 0 32px var(--rail); }
-  .prose h2::before { top: 4px; }
+  .article-head { padding: 24px 0 32px; }
 }
 @media (max-width: 700px) {
   .head { gap: 18px; font-size: 15px; }
@@ -270,6 +256,11 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
   .duo { grid-template-columns: 1fr; gap: 56px; }
   .duo p { min-height: 0; margin-bottom: 20px; }
   .pan > img { width: 640px; max-width: none; }
+  .news-head { padding-bottom: 8px; }
+  .news-head h2 { font-size: 28px; }
+  .log a { grid-template-columns: 1fr; padding: 20px 0; }
+  .log h3 { font-size: 20px; line-height: 26px; }
+  .log p { font-size: 16px; }
   .notice-title { padding: 14px 16px; font-size: 18px; }
   .notice-text { padding: 0 16px 16px; font-size: 16px; }
   .btn.big { padding: 0 28px; font-size: 18px; }
@@ -284,9 +275,7 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
   .prose pre { padding: 16px; font-size: 14px; }
 }
 @media (max-width: 700px) {
-  :root { --ring: 20px; --ring-border: 5px; --line: 6px; --rail: 36px; --head-height: 64px; }
-  .stop::before, .prose h2::before { top: 7px; }
-  .features .duo::before, .features .side::before { top: 4px; }
+  :root { --head-height: 64px; }
 }
 @media (max-width: 359px) {
   .head { gap: 12px; font-size: 14px; }
