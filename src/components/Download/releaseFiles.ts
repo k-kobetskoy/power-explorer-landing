@@ -1,5 +1,7 @@
 export const repositoryUrl = "https://github.com/k-kobetskoy/power-explorer-app";
 
+export const chromeWebStoreUrl = "https://chromewebstore.google.com/detail/power-explorer/bobfgihhkncpamjefmmncmmafopemgch";
+
 export const latestReleaseApi = "https://api.github.com/repos/k-kobetskoy/power-explorer-app/releases/latest";
 
 export function releaseFileNames(version: string) {

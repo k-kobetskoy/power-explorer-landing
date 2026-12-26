@@ -1,0 +1,15 @@
+---
+import Icon from "../Icons/Icon.astro";
+import { chromeWebStoreUrl } from "../Download/releaseFiles";
+
+interface Props {
+  icon?: boolean;
+}
+
+const { icon = false } = Astro.props;
+---
+
+<a class="btn accent big" href={chromeWebStoreUrl}>
+  <span class="for-chrome">{icon && <Icon name="chrome" size={24} />}Install Chrome extension</span>
+  <span class="for-edge">Install Edge extension</span>
+</a>
