@@ -20,7 +20,7 @@ const { Content } = await render(post);
 				<time datetime={isoDate(post.data.date)}>{longDate(post.data.date)}</time>
 				<h1>{post.data.title}</h1>
 			</header>
-			<div class="prose route">
+			<div class="prose">
 				<Content />
 			</div>
 			<div class="article-end">

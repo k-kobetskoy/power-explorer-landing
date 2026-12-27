@@ -1,21 +1,18 @@
 ---
-import { getPosts, postUrl } from "../Blog/posts";
 import checks from "../../images/home/checks.webp";
 import manyToMany from "../../images/home/many-to-many.webp";
 import totals from "../../images/home/totals.webp";
 import off from "../../images/home/off.webp";
 import json from "../../images/home/json.webp";
-
-const [latestPost] = await getPosts();
 ---
 
-<section class="features route wrap" id="features">
-  <div class="stop">
+<section class="features wrap" id="features">
+  <div class="feature">
     <h2>Read the answer your way</h2>
     <p>Formatted or raw values in the table, and the full JSON answer one click away.</p>
     <div class="shot pan"><img src={json.src} width={json.width} height={json.height} alt="The result table with the raw JSON panel open next to it" loading="lazy" /></div>
   </div>
-  <div class="stop duo">
+  <div class="feature duo">
     <div>
       <h3>Mistakes show up before you run</h3>
       <p>Unknown tables and columns, wrong value formats and alias clashes are marked in the tree and in the form.</p>
@@ -27,24 +24,18 @@ const [latestPost] = await getPosts();
       <div class="shot"><img src={manyToMany.src} width={manyToMany.width} height={manyToMany.height} alt="The relationship list for lead, with 1:N, N:1 and N:N groups" loading="lazy" /></div>
     </div>
   </div>
-  <div class="stop side">
+  <div class="feature side">
     <div>
       <h3>Totals without writing XML</h3>
       <p>Group, count and sum in the same forms you use for columns.</p>
     </div>
     <div class="shot"><img src={totals.src} width={totals.width} height={totals.height} alt="Accounts grouped by industry with a count and total revenue" loading="lazy" /></div>
   </div>
-  <div class="stop side">
+  <div class="feature side">
     <div>
       <h3>Turn a condition off, keep it for later</h3>
       <p>A node that is off stays in the query as a comment and is not sent. Undo and redo are there if you change your mind.</p>
     </div>
     <div class="shot"><img src={off.src} width={off.width} height={off.height} alt="A condition that is off: grey in the tree, with a Turn on button in the form" loading="lazy" /></div>
-  </div>
-  <div class="stop news">
-    <h2>News</h2>
-    <h3 class="post-title"><a href={postUrl(latestPost)}>{latestPost.data.title}</a></h3>
-    <p>{latestPost.data.description}</p>
-    <a href="/blog/">All posts</a>
   </div>
 </section>
