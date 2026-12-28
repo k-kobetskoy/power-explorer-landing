@@ -211,9 +211,12 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 16px; }
 .prose th, .prose td { padding: 10px 24px 10px 0; border-bottom: 1px solid var(--rule); text-align: left; }
 .article-end { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 56px; }
+#share-links { scroll-margin-top: 24px; }
 /* 11. Shared query */
 /* .btn sets display, which would beat the hidden attribute. */
 .share [hidden] { display: none; }
+/* Keeps the footer out of view, so it does not jump when the query loads. */
+.share { min-height: calc(100vh - var(--head-height)); }
 .share:focus { outline: none; }
 .share-intro { max-width: 640px; margin-top: 16px; font-size: 19px; }
 .share-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
@@ -223,7 +226,8 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
 .share-note { max-width: 640px; margin-top: 16px; font-size: 16px; }
 .share-query { max-width: 960px; margin-top: 48px; }
 .share-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 16px; color: var(--muted); }
-.share-meta .btn { margin-left: auto; }
+/* Fits "Could not copy", so a new label cannot wrap the button to another line. */
+.share-meta .btn { margin-left: auto; min-width: 154px; }
 .share-xml { max-height: 420px; margin-top: 12px; padding: 20px 24px; overflow: auto; border: 1px solid var(--rule); border-radius: 12px; background: var(--deep); color: var(--code-text); font: 15px/1.7 var(--mono); font-variant-ligatures: none; tab-size: 2; }
 
 /* Used by the code theme in astro.config.mjs */

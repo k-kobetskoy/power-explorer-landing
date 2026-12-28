@@ -13,8 +13,10 @@ const messageTarget = import.meta.env.PUBLIC_EXTENSION_ID || extensionId;
 	robots="noindex"
 >
 	<main id="main" class="share wrap" tabindex="-1" data-extension-id={messageTarget}>
-		<h1 data-title>Shared query</h1>
-		<p class="share-intro" data-intro role="status" hidden></p>
+		<div role="status">
+			<h1 data-title>Shared query</h1>
+			<p class="share-intro" data-intro hidden></p>
+		</div>
 		<noscript><p class="share-intro">This page needs JavaScript to read the query.</p></noscript>
 
 		<p class="share-note" data-again hidden>Was the link created a moment ago? <a href="/q/" data-again-link>Try again</a> in a minute.</p>

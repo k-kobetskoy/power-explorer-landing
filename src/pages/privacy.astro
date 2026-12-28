@@ -38,7 +38,8 @@ import Layout from '../layouts/Layout.astro';
 				<ul>
 					<li><strong>What is stored:</strong> the query, with the values in its filters, and the address of your environment if you choose to add it. It is encrypted on your computer before it is sent. It is kept in Cloudflare's storage for one day and then deleted. You cannot delete it earlier.</li>
 					<li><strong>The key:</strong> it is the part of the link after the # sign. It is not sent to our server, so we cannot read the query. Anyone who has the whole link can read it for that day.</li>
-					<li><strong>Daily limits:</strong> to stop abuse, the server counts the new links of each day. It receives your IP address and, if the tab is signed in, a fingerprint made from the ID of your Microsoft account, not the ID itself. It stores neither as it is: each is scrambled with a random value of that day and saved next to a number of links. These counts and the random value are deleted when the first link of a later day is created. Cloudflare can restore the database to an earlier state for up to 7 days.</li>
+					<li><strong>Daily limits:</strong> to stop abuse, the server counts the new links of each day. It receives your IP address and, if the tab is signed in, a fingerprint made from the ID of your Microsoft account, not the ID itself. It stores neither as it is: each is scrambled with a random value of that day and saved next to a number of links.</li>
+					<li><strong>How long the counts are kept:</strong> these counts and the random value are deleted when the first link of a later day is created. Cloudflare can restore the database to an earlier state for up to 7 days.</li>
 					<li><strong>Opening a link:</strong> your browser downloads the encrypted query and decrypts it on your computer. When you choose to open it in the extension or the desktop app, the page hands the link's number and key to that app on your computer.</li>
 				</ul>
 
