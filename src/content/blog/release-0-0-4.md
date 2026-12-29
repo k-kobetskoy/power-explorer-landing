@@ -1,9 +1,9 @@
 ---
-title: "PowerExplorer 0.0.4: now on macOS and in your browser"
+title: "Power Explorer 0.0.4: now on macOS and in your browser"
 description: "The first release with a Mac app and a Chrome and Edge extension, plus a rebuilt query builder."
 date: 2026-12-23
 image: ./release-0-0-4/extension.webp
-imageAlt: "PowerExplorer in a browser tab with a query for support cases"
+imageAlt: "Power Explorer in a browser tab with a query for support cases"
 ---
 
 Version 0.0.4 is the first one that runs outside Windows. There is a Mac app, and there is an extension for Chrome and Edge. All three are built from the same code, so you get the same query builder in each.
@@ -16,7 +16,7 @@ Version 0.0.4 is the first one that runs outside Windows. There is a Mac app, an
 
 The files are not signed, so Windows and macOS show a warning on first launch. The [download page](/download/) has the steps for each system.
 
-![PowerExplorer in a browser tab with a query for support cases](./release-0-0-4/extension.webp)
+![Power Explorer in a browser tab with a query for support cases](./release-0-0-4/extension.webp)
 *The extension with a query for support cases. The data is made up.*
 
 ## A new interface
