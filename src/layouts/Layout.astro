@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/site.css';
 import Header from '../components/Header/Header.astro';
 import Footer from '../components/Footer/Footer.astro';
@@ -89,13 +90,6 @@ const structuredData = {
     <meta name="theme-color" content="#11171a" />
     <meta name="msapplication-TileColor" content="#11171a" />
     <meta name="format-detection" content="telephone=no" />
-
-    <!-- Preconnect to external domains for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&family=Red+Hat+Display:wght@500&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet" />
 
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

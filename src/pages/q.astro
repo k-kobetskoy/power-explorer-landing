@@ -1,0 +1,57 @@
+---
+// Served for every /q/<id> by public/_redirects. Its headers are in public/_headers.
+import Layout from '../layouts/Layout.astro';
+import { chromeWebStoreUrl, extensionId, shareLinkVersion } from '../components/Download/releaseFiles';
+
+// Set PUBLIC_EXTENSION_ID to try the page with a test build of the extension
+const messageTarget = import.meta.env.PUBLIC_EXTENSION_ID || extensionId;
+---
+
+<Layout
+	title="Shared query | PowerExplorer"
+	description="A FetchXML query that someone shared with you."
+	robots="noindex"
+>
+	<main id="main" class="share wrap" tabindex="-1" data-extension-id={messageTarget}>
+		<div role="status">
+			<h1 data-title>Shared query</h1>
+			<p class="share-intro" data-intro hidden></p>
+		</div>
+		<noscript><p class="share-intro">This page needs JavaScript to read the query.</p></noscript>
+
+		<p class="share-note" data-again hidden>Was the link created a moment ago? <a href="/q/" data-again-link>Try again</a> in a minute.</p>
+		<div class="share-actions" data-retry-row hidden>
+			<button type="button" class="btn big" data-retry>Try again</button>
+		</div>
+
+		<div class="share-actions" data-actions hidden>
+			<button type="button" class="btn accent big" data-open-extension hidden>Open in the extension</button>
+			<a class="btn accent big" href={chromeWebStoreUrl} target="_blank" rel="noopener noreferrer" data-install hidden>
+				<span class="for-chrome">Install Chrome extension</span>
+				<span class="for-edge">Install Edge extension</span>
+			</a>
+			<a class="btn big line" data-open-desktop hidden>Open in the desktop app</a>
+			<button type="button" class="btn accent big" data-copy-link hidden>Copy link</button>
+		</div>
+		<div role="status">
+			<p class="share-note" data-no-answer hidden>The extension did not answer. Reload the page and try again.</p>
+			<p class="share-note" data-desktop-note hidden>Nothing happened? <a href="/download/#desktop">Get the desktop app</a> or update it to version {shareLinkVersion}, then try again.</p>
+		</div>
+		<p class="share-note" data-install-note hidden>After you install the extension, come back to this page to open the query. Already have it? Update it to version {shareLinkVersion}.</p>
+		<p class="share-note" data-unsupported-note hidden>The extension needs Chrome or Edge. To use it, open this link there.</p>
+
+		<section class="share-query" data-query hidden>
+			<div class="share-meta">
+				<span data-expires></span>
+				<span data-environment></span>
+				<button type="button" class="btn" data-copy-xml>Copy XML</button>
+			</div>
+			<pre class="share-xml" tabindex="0" role="region" aria-label="Query" data-xml></pre>
+		</section>
+		<p class="sr-only" role="status" data-announce></p>
+	</main>
+</Layout>
+
+<script>
+	import '../components/SharedQuery/page';
+</script>

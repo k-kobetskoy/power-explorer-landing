@@ -9,11 +9,11 @@ import Layout from '../layouts/Layout.astro';
 	<main id="main" class="article wrap">
 		<article>
 			<header class="article-head">
-				<time datetime="2026-12-25">Last updated 25 December 2026</time>
+				<time datetime="2026-12-28">Last updated 28 December 2026</time>
 				<h1>Privacy policy</h1>
 			</header>
 			<div class="prose">
-				<p>PowerExplorer has no server of its own. It connects your computer straight to Microsoft, so the developer, Kostiantyn Kobetskyi, does not receive your account, your queries or your records. The app contains no analytics, no ads and no crash reporting.</p>
+				<p>PowerExplorer connects your computer straight to Microsoft, so the developer, Kostiantyn Kobetskyi, does not receive your sign-in details or your records. A query reaches our server, powerexplorer.net, only when you <a href="#share-links">share it by link</a>, and it arrives encrypted. The app contains no analytics, no ads and no crash reporting.</p>
 				<p>This page covers the browser extension for Chrome and Edge, the desktop app for Windows and macOS, and this website.</p>
 
 				<h2>What the app handles</h2>
@@ -30,6 +30,17 @@ import Layout from '../layouts/Layout.astro';
 				<ul>
 					<li><strong>Microsoft.</strong> The app signs you in at <code>login.microsoftonline.com</code>, asks <code>globaldisco.crm.dynamics.com</code> for your list of environments, and sends your queries to your environment, at an address ending in <code>.dynamics.com</code>.</li>
 					<li><strong>GitHub, desktop app only.</strong> The app checks for a new version when it starts and every six hours. GitHub sees your IP address and a random number that the updater creates for your installation. Your account and queries are not sent. On Windows, a new version is also downloaded from GitHub.</li>
+					<li><strong>powerexplorer.net, for share links only.</strong> See <a href="#share-links">Share links</a>.</li>
+				</ul>
+
+				<h2 id="share-links">Share links</h2>
+				<p>A share link lets another person open your query. Nothing is stored on powerexplorer.net until you create one.</p>
+				<ul>
+					<li><strong>What is stored:</strong> the query, with the values in its filters, and the address of your environment if you choose to add it. It is encrypted on your computer before it is sent. It is kept in Cloudflare's storage for one day and then deleted. You cannot delete it earlier.</li>
+					<li><strong>The key:</strong> it is the part of the link after the # sign. It is not sent to our server, so we cannot read the query. Anyone who has the whole link can read it for that day.</li>
+					<li><strong>Daily limits:</strong> to stop abuse, the server counts the new links of each day. It receives your IP address and, if the tab is signed in, a fingerprint made from the ID of your Microsoft account, not the ID itself. It stores neither as it is: each is scrambled with a random value of that day and saved next to a number of links.</li>
+					<li><strong>How long the counts are kept:</strong> these counts and the random value are deleted when the first link of a later day is created. Cloudflare can restore the database to an earlier state for up to 7 days.</li>
+					<li><strong>Opening a link:</strong> your browser downloads the encrypted query and decrypts it on your computer. When you choose to open it in the extension or the desktop app, the page hands the link's number and key to that app on your computer. The app then downloads the encrypted query from powerexplorer.net and decrypts it.</li>
 				</ul>
 
 				<h2>Browser extension</h2>
@@ -64,8 +75,7 @@ import Layout from '../layouts/Layout.astro';
 
 				<h2>This website</h2>
 				<ul>
-					<li>Cloudflare serves this website. It receives your IP address and the usual details of a web request. If a page fails to load, your browser may send Cloudflare an error report.</li>
-					<li>The fonts come from Google Fonts, so Google receives your IP address.</li>
+					<li>Cloudflare serves this website and runs the storage of <a href="#share-links">share links</a>. It receives your IP address and the usual details of a web request. If a page fails to load, your browser may send Cloudflare an error report.</li>
 					<li>On the <a href="/download/">Download</a> page your browser asks GitHub for the latest version, so GitHub receives your IP address.</li>
 					<li>The code of this site sets no cookies and has no analytics.</li>
 				</ul>
