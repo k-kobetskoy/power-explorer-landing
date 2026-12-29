@@ -21,7 +21,7 @@ import Layout from '../layouts/Layout.astro';
 					<li><strong>Your Microsoft account:</strong> its ID, your name and your sign-in name. They sign you in and show which account a tab uses.</li>
 					<li><strong>Sign-in tokens from Microsoft:</strong> they let the app make requests for you. You type your password on Microsoft's sign-in page, and Power Explorer does not read it.</li>
 					<li><strong>Your Dataverse environments:</strong> their addresses and names, to connect to them.</li>
-					<li><strong>Your queries,</strong> including the values you type into filters: to run them and to bring your tabs back next time.</li>
+					<li><strong>Your queries,</strong> including the values you type into filters: to run them, to bring your tabs back next time and to keep the ones you save.</li>
 					<li><strong>Query results, and the descriptions of your tables and columns:</strong> to show them to you.</li>
 				</ul>
 				<p>Power Explorer only reads from your environment. It does not create, change or delete records. The data is used only to make the app work. It is not sold and not used for advertising.</p>
@@ -43,11 +43,20 @@ import Layout from '../layouts/Layout.astro';
 					<li><strong>Opening a link:</strong> your browser downloads the encrypted query and decrypts it on your computer. When you choose to open it in the extension or the desktop app, the page hands the link's number and key to that app on your computer. The app then downloads the encrypted query from powerexplorer.net and decrypts it.</li>
 				</ul>
 
+				<h2>Saved queries, default query and list filters</h2>
+				<p>The extension and the desktop app keep these on your computer. They stay when you sign out or close a tab.</p>
+				<ul>
+					<li><strong>Saved queries:</strong> the name, folder and text of each query, with the values in its filters, and the address and name of the environment it was saved for. A query saved without a connection has no environment.</li>
+					<li><strong>Default query:</strong> if you set one in Settings, its text, with the values in its filters. New tabs start with it.</li>
+					<li><strong>List filters:</strong> for each environment where you turned one on to shorten the lists of tables and columns: the address of the environment, the ID and name of the solution or publisher if you chose one, and the table and column properties you chose. They stay when you turn the filter off.</li>
+					<li><strong>Export file:</strong> "Export all" in the list of saved queries writes their names, folders, query texts, and environment addresses and names to a file. The file is not encrypted and stays on your computer until you delete it.</li>
+				</ul>
+
 				<h2>Browser extension</h2>
 				<p>The extension stores its data in your browser, on your computer.</p>
 				<ul>
 					<li><strong>Gone when you close the browser:</strong> the token that keeps you signed in. It is held in memory only, and it is also removed when the extension is reloaded, updated or turned off. Short-lived access tokens stay in the memory of the open page.</li>
-					<li><strong>Kept after you close the browser:</strong> your account ID, name and sign-in name, the environments of your tabs and up to six recent environments, your open tabs with their query text, and your settings. Clearing browsing data does not remove these.</li>
+					<li><strong>Kept after you close the browser:</strong> your account ID, name and sign-in name, the environments of your tabs and up to six recent environments, your open tabs with their query text, your saved queries, default query and list filters, and your settings. Clearing browsing data does not remove these.</li>
 					<li><strong>Browser cache:</strong> the extension does not save query results itself. It also tells the browser not to store the answers from Dataverse, or the request addresses that contain your query, in its cache on your disk.</li>
 				</ul>
 
@@ -56,7 +65,7 @@ import Layout from '../layouts/Layout.astro';
 				<ul>
 					<li><strong>Sign-in tokens and the account details that come with them:</strong> in the file <code>msal-cache.bin</code>, encrypted with the protection of your operating system. If that protection is not available, they are not written to disk, and you sign in again after a restart.</li>
 					<li><strong>Accounts and environments:</strong> the account ID, name, sign-in name and environment of each tab, and up to six recent environments, in the file <code>power-explorer-settings.json</code>. This file is not encrypted.</li>
-					<li><strong>Tabs and settings:</strong> your open tabs with their query text, and your settings, in the app's own browser storage. They are not encrypted.</li>
+					<li><strong>Tabs, queries and settings:</strong> your open tabs with their query text, your saved queries, default query and list filters, and your settings, in the app's own browser storage. They are not encrypted.</li>
 					<li><strong>Log:</strong> the files <code>main.log</code> and <code>main.old.log</code> record times, what the app did and error codes. The app is written to keep names, email addresses, environment addresses, tokens and queries out of them, and it does not send them anywhere. They are in the <code>logs</code> folder inside the data folder on Windows, and in <code>~/Library/Logs/Power Explorer</code> on macOS.</li>
 					<li><strong>Cache:</strong> the app does not save query results itself. It also tells the browser engine inside it not to store the answers from Dataverse, or the request addresses that contain your query, in the cache in the data folder. At every start the app empties that cache, which removes copies that earlier versions left there.</li>
 				</ul>
@@ -64,13 +73,16 @@ import Layout from '../layouts/Layout.astro';
 				<h2>How to delete your data</h2>
 				<ul>
 					<li><strong>Sign out:</strong> choose "Sign out of this tab" in the menu of a tab. The tab forgets the account and the environment. The sign-in tokens are removed when no other tab uses the account. Signing out keeps the query in the tab and the list of recent environments, and it does not sign you out of Microsoft in your browser.</li>
-					<li><strong>Close a tab</strong> inside the app: its saved query, account and environment are removed, but the account stays signed in. To sign it out, open a new tab, choose the account, then sign out. Closing the whole app or browser keeps your tabs for next time.</li>
+					<li><strong>Close a tab</strong> inside the app: the tab's query, account and environment are removed. Your saved queries stay, and the account stays signed in. To sign it out, open a new tab, choose the account, then sign out. Closing the whole app or browser keeps your tabs for next time.</li>
 					<li><strong>Remove a recent environment:</strong> use "Remove from recent" in the list of environments. Tabs that are connected to it stay connected.</li>
+					<li><strong>Delete a saved query:</strong> choose "Open", then "Saved query", and use "Delete" in the menu of the query. "Delete folder" there deletes a whole folder.</li>
+					<li><strong>Remove the default query:</strong> choose "Remove" next to "Default query" in Settings.</li>
+					<li><strong>Remove a list filter:</strong> the app can turn a filter off, but it keeps your choice. To remove it, delete everything.</li>
 				</ul>
 				<p>To delete everything:</p>
 				<ul>
-					<li><strong>Extension:</strong> remove it from your browser. This deletes what it stored.</li>
-					<li><strong>Desktop app:</strong> uninstalling does not delete your data. Quit the app and delete its data folder, and on macOS also <code>~/Library/Logs/Power Explorer</code>.</li>
+					<li><strong>Extension:</strong> remove it from your browser. This deletes what it stored, saved queries included. Files you exported stay.</li>
+					<li><strong>Desktop app:</strong> uninstalling does not delete your data, saved queries included. Quit the app and delete its data folder, and on macOS also <code>~/Library/Logs/Power Explorer</code>.</li>
 				</ul>
 
 				<h2>This website</h2>
