@@ -1,9 +1,9 @@
 ---
-title: "PowerExplorer 0.1.0: bring back a closed tab"
+title: "Power Explorer 0.1.0: bring back a closed tab"
 description: "Reopen a tab you closed by mistake and switch the theme from the header. The grays and the query tree have a new look."
 date: 2026-12-27
 image: ./release-0-1-0/reopen-closed-tab.webp
-imageAlt: 'PowerExplorer with three tabs and the application menu open on "Reopen closed tab"'
+imageAlt: 'Power Explorer with three tabs and the application menu open on "Reopen closed tab"'
 ---
 
 Version 0.1.0 is a small release. The main addition is a way back to a tab you closed by mistake.
@@ -14,9 +14,9 @@ Choose **Reopen closed tab** in the menu at the top right. The tab returns to it
 
 In the desktop app you can also press `Ctrl+Shift+T` (`Cmd+Shift+T` on macOS). The browser keeps `Ctrl+Shift+T` for itself, so the extension has no default shortcut for this. You can set your own in Settings.
 
-PowerExplorer remembers the last 10 closed tabs until you close its window, or its browser tab in the case of the extension.
+Power Explorer remembers the last 10 closed tabs until you close its window, or its browser tab in the case of the extension.
 
-![PowerExplorer with three tabs and the application menu open on "Reopen closed tab"](./release-0-1-0/reopen-closed-tab.webp)
+![Power Explorer with three tabs and the application menu open on "Reopen closed tab"](./release-0-1-0/reopen-closed-tab.webp)
 *"Reopen closed tab" in the menu of the extension. The data is made up.*
 
 ## Theme in the header

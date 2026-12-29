@@ -5,8 +5,8 @@ const SENT = 'Someone sent you a FetchXML query.';
 const DOES_NOT_RUN = 'The query does not run until you press Execute.';
 const INTRO = {
   extension: `${SENT} ${DOES_NOT_RUN}`,
-  install: `${SENT} Open it in PowerExplorer, a free query builder for Microsoft Dataverse. ${DOES_NOT_RUN}`,
-  phone: `${SENT} PowerExplorer runs on a computer: open this link there to use it.`,
+  install: `${SENT} Open it in Power Explorer, a free query builder for Microsoft Dataverse. ${DOES_NOT_RUN}`,
+  phone: `${SENT} Power Explorer runs on a computer: open this link there to use it.`,
 };
 const PROBLEMS = {
   gone: ['This link no longer works', 'A shared query is deleted after one day. Ask the person who sent the link for a new one.'],

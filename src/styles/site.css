@@ -46,7 +46,7 @@ a:hover { text-decoration-color: var(--accent); }
 .head a { scroll-margin-top: calc(-1 * var(--head-height)); }
 .head a:hover, .head a[aria-current] { color: var(--text); }
 .head a[aria-current] { box-shadow: inset 0 -2px var(--accent); }
-.head .brand { gap: 12px; margin-right: auto; font: 500 20px var(--display); color: var(--text); }
+.head .brand { gap: 12px; margin-right: auto; font: 500 20px var(--display); color: var(--text); white-space: nowrap; }
 .head .brand img { width: 38px; }
 .head .get-app { padding: 0 18px; border: 1px solid var(--track); border-radius: 22px; color: var(--text); }
 .head .get-app:hover { background: var(--panel-hover); border-color: var(--accent); }

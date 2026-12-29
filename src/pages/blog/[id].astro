@@ -12,7 +12,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={`${post.data.title} | PowerExplorer`} description={post.data.description} type="article">
+<Layout title={`${post.data.title} | Power Explorer`} description={post.data.description} type="article">
 	<main id="main" class="article wrap">
 		<article>
 			<header class="article-head">
@@ -24,7 +24,7 @@ const { Content } = await render(post);
 				<Content />
 			</div>
 			<div class="article-end">
-				<a class="btn accent" href="/download/">Download PowerExplorer</a>
+				<a class="btn accent" href="/download/">Download Power Explorer</a>
 				<a href="/blog/">All posts</a>
 			</div>
 		</article>

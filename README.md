@@ -1,6 +1,6 @@
 # powerexplorer.net
 
-The landing page of [PowerExplorer](https://github.com/k-kobetskoy/power-explorer-app), built with Astro.
+The landing page of [Power Explorer](https://github.com/k-kobetskoy/power-explorer-app), built with Astro.
 
 | Command | Action |
 | :-- | :-- |

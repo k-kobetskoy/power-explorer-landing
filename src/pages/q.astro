@@ -1,5 +1,6 @@
 ---
 // Served for every /q/<id> by public/_redirects. Its headers are in public/_headers.
+// No visit counter here: the privacy page promises that.
 import Layout from '../layouts/Layout.astro';
 import { chromeWebStoreUrl, extensionId, shareLinkVersion } from '../components/Download/releaseFiles';
 
@@ -8,9 +9,10 @@ const messageTarget = import.meta.env.PUBLIC_EXTENSION_ID || extensionId;
 ---
 
 <Layout
-	title="Shared query | PowerExplorer"
+	title="Shared query | Power Explorer"
 	description="A FetchXML query that someone shared with you."
 	robots="noindex"
+	analytics={false}
 >
 	<main id="main" class="share wrap" tabindex="-1" data-extension-id={messageTarget}>
 		<div role="status">
