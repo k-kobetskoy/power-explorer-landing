@@ -6,42 +6,13 @@ image: ./fetchxml-joins/accounts-without-contacts.webp
 imageAlt: "Query tree with an outer link to contact and the condition c.contactid null in the main filter. The result has one row, Northwind"
 ---
 
-To find records without related records in FetchXML, join the related table with `link-type="outer"`, then keep the rows where its key is empty. The condition goes in the main filter, not inside the link. This query returns accounts without contacts:
+An inner join in FetchXML drops records that have no related records, so an account without contacts never shows up in its result. To find such records, join the related table with `link-type="outer"` and keep the rows where its key is empty, with that condition in the main filter, not inside the link. If you don't need columns of the related table, `not any` is a shorter way.
 
-```xml
-<fetch>
-  <entity name="account">
-    <attribute name="name" />
-    <link-entity name="contact" from="parentcustomerid" to="accountid" link-type="outer" alias="c">
-      <attribute name="fullname" />
-    </link-entity>
-    <filter>
-      <condition entityname="c" attribute="contactid" operator="null" />
-    </filter>
-  </entity>
-</fetch>
-```
+## See the rows of each query
 
-The rest of this article shows why it works, using two small tables with made-up data.
+Switch between six queries on the same two tables and watch Northwind, an account with no contacts, and David Kim, a contact with no account.
 
-**account**
-
-| accountid | name |
-| :-- | :-- |
-| a1 | Contoso |
-| a2 | Fabrikam |
-| a3 | Northwind |
-
-**contact**
-
-| fullname | parentcustomerid |
-| :-- | :-- |
-| Ana Silva | a1 |
-| Ben Okafor | a1 |
-| Chloe Martin | a2 |
-| David Kim | (empty) |
-
-Two rows matter most here: Northwind has no contacts, and David Kim has no account.
+<!-- join-example -->
 
 ## Which way from and to point
 
@@ -72,7 +43,7 @@ If you start from contacts and add the account, the two columns change places:
 | Chloe Martin | Fabrikam |
 | David Kim | (empty) |
 
-If you mix them up in the first query, Dataverse looks for `parentcustomerid` in the wrong table and answers with an error: `'Account' entity doesn't contain attribute with Name = 'parentcustomerid'`.
+If you mix them up in the link to `contact`, Dataverse looks for `parentcustomerid` in the wrong table and answers with an error: `'Account' entity doesn't contain attribute with Name = 'parentcustomerid'`.
 
 One trap if you also write C#: in `QueryExpression`, `LinkFromAttributeName` and `LinkToAttributeName` have [the opposite meaning](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/reference/link-entity).
 
@@ -110,16 +81,24 @@ Change `inner` to `outer` in the same query, and Northwind comes back:
 | Fabrikam | Chloe Martin |
 | Northwind | (empty) |
 
-This is a [left outer join](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/join-tables). It keeps every row of the parent table and leaves the linked columns empty when nothing matches. It does not work the other way round: David Kim is still missing, because the query starts from accounts. To see this contact, start from `contact`, as in the example above.
+This is a [left outer join](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/join-tables). It keeps every row of the parent table and leaves the linked columns empty when nothing matches. It does not work the other way round: David Kim is still missing, because the query starts from accounts. To see this contact, start from `contact`, as in the query under [Which way from and to point](#which-way-from-and-to-point).
 
 ## Find accounts without contacts
 
-Look at the last table again. The account without contacts is the row where the contact is empty. So the query at the top of this article adds one condition to the outer join:
+Look at the last table again. The account without contacts is the row where the contact is empty. So add one condition to the outer join:
 
 ```xml
-<filter>
-  <condition entityname="c" attribute="contactid" operator="null" />
-</filter>
+<fetch>
+  <entity name="account">
+    <attribute name="name" />
+    <link-entity name="contact" from="parentcustomerid" to="accountid" link-type="outer" alias="c">
+      <attribute name="fullname" />
+    </link-entity>
+    <filter>
+      <condition entityname="c" attribute="contactid" operator="null" />
+    </filter>
+  </entity>
+</fetch>
 ```
 
 | name | c.fullname |
@@ -181,10 +160,6 @@ If you don't need columns of the related table, put the link inside a filter and
 | Northwind |
 
 There is no null condition to put in the wrong place. The opposite, `any`, returns the accounts that have at least one contact: Contoso and Fabrikam. Each comes back once, even though Contoso has two contacts, because these link types [return the parent row at most once](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/filter-rows). They don't return columns of the linked table.
-
-You can compare the six queries on the same two tables here:
-
-<!-- join-example -->
 
 ## Accounts without active contacts
 
