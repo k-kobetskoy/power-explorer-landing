@@ -1,0 +1,139 @@
+---
+import { Code } from 'astro:components';
+import { codeTheme } from '../../styles/code-theme.mjs';
+import { accounts, cases, contacts } from './cases';
+
+const rowWord = (count: number) => `${count} ${count === 1 ? 'row' : 'rows'}`;
+---
+
+<section class="joins" aria-labelledby="joins-title" data-joins>
+  <fieldset class="joins-cases">
+    <legend id="joins-title">Choose a query to see its rows</legend>
+    <div class="joins-options">
+      {cases.map((item, index) => (
+        <label>
+          {/* autocomplete="off": after Back the browser must not restore another choice */}
+          <input type="radio" name="joins-case" value={item.id} checked={index === 0} autocomplete="off" />
+          <span>{item.mistake && <small>Mistake: </small>}{item.label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  {/* All cases are in the HTML. site.css shows the checked one, so no script is needed */}
+  {cases.map((item) => (
+    <div class="joins-case" data-case={item.id}>
+      <h3>
+        {item.mistake && (
+          <span class="joins-flag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            Common mistake
+          </span>
+        )}
+        {item.title}
+      </h3>
+      <div class="joins-tables">
+        <table>
+          <caption>account</caption>
+          <thead>
+            <tr><th scope="col">accountid</th><th scope="col">name</th><th scope="col">in the result</th></tr>
+          </thead>
+          <tbody>
+            {accounts.map((account) => {
+              const count = item.rows.filter(([name]) => name === account.name).length;
+              return (
+                <tr class:list={{ out: !count }}>
+                  <td>{account.id}</td>
+                  <td>{account.name}</td>
+                  <td>
+                    <span class="mark">
+                      <i aria-hidden="true">{count ? Array.from({ length: count }, () => <b />) : <b class="no" />}</i>
+                      {count ? rowWord(count) : 'left out'}
+                    </span>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <table>
+          <caption>contact</caption>
+          <thead>
+            <tr><th scope="col">fullname</th><th scope="col">parent<wbr />customerid</th><th scope="col">link</th></tr>
+          </thead>
+          <tbody>
+            {contacts.map((contact, index) => (
+              <tr class:list={{ out: !item.matched[index] }}>
+                <td>{contact.name}</td>
+                <td>{contact.account ?? <em>empty</em>}</td>
+                <td>
+                  <span class="mark">
+                    <i aria-hidden="true"><b class:list={{ no: !item.matched[index] }} /></i>
+                    {item.matched[index] ? 'matched' : 'no match'}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <table class="joins-result">
+          <caption>Result: {rowWord(item.rows.length)}</caption>
+          <thead>
+            <tr><th scope="col">name</th>{item.rows[0].length > 1 && <th scope="col">c.fullname</th>}</tr>
+          </thead>
+          <tbody>
+            {item.rows.map((row, index) => (
+              <tr>
+                <td>{row[0]}{item.rows[index - 1]?.[0] === row[0] && <small> repeated</small>}</td>
+                {row.length > 1 && <td>{row[1] ?? <em>empty</em>}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="joins-why">{item.why}</p>
+      <div class="joins-xml" role="group" aria-label={`FetchXML, ${item.label}`}>
+        <div class="joins-bar">
+          <span>FetchXML</span>
+          <button type="button" class="btn" data-copy hidden>Copy XML</button>
+        </div>
+        <Code code={item.xml} lang="xml" theme={codeTheme} />
+      </div>
+    </div>
+  ))}
+
+  <p class="joins-note">The data is made up and the ids are shortened. The queries set no order, so Dataverse can return the rows in a different order.</p>
+  <p class="sr-only" role="status" data-status></p>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-joins]')) {
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+
+    root.addEventListener('change', (event) => {
+      const id = (event.target as HTMLInputElement).value;
+      const panel = root.querySelector(`[data-case="${id}"]`)!;
+      const rows = panel.querySelector('.joins-result caption')!.textContent;
+      status.textContent = `${rows}. ${panel.querySelector('.joins-why')!.textContent}`;
+    });
+
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+      const xml = button.closest('.joins-xml')!.querySelector('pre')!;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        let copied = true;
+        try {
+          await navigator.clipboard.writeText(xml.textContent!);
+        } catch {
+          copied = false;
+        }
+        button.textContent = copied ? 'Copied' : 'Could not copy';
+        status.textContent = copied ? 'XML copied' : 'Could not copy';
+        setTimeout(() => {
+          button.textContent = 'Copy XML';
+          status.textContent = '';
+        }, 2_000);
+      });
+    }
+  }
+</script>

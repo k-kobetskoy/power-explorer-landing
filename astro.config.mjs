@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { defineConfig } from 'astro/config';
+import { codeTheme } from './src/styles/code-theme.mjs';
 
 /**
  * The content policy of /q/ allows the inline scripts that the built page has, and no others.
@@ -20,19 +21,6 @@ const sharedQueryPolicy = {
       await writeFile(headers, (await readFile(headers, 'utf8')).replace('__INLINE_SCRIPTS__', hashes.join(' ')));
     },
   },
-};
-
-/** The ready `css-variables` theme cannot tell XML tag names from attribute values. */
-const codeTheme = {
-  name: 'site',
-  type: /** @type {const} */ ('dark'),
-  colors: { 'editor.background': 'var(--deep)', 'editor.foreground': 'var(--code-text)' },
-  tokenColors: [
-    { scope: ['meta.tag', 'punctuation', 'entity.other.attribute-name'], settings: { foreground: 'var(--muted)' } },
-    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: 'var(--code-comment)' } },
-    { scope: ['string', 'punctuation.definition.string'], settings: { foreground: 'var(--text)' } },
-    { scope: ['entity.name', 'keyword', 'storage', 'constant'], settings: { foreground: 'var(--accent)' } },
-  ],
 };
 
 // https://astro.build/config
