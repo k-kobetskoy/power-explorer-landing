@@ -231,14 +231,18 @@ In a many-to-many relationship, a third table holds the pairs. You need one link
 </fetch>
 ```
 
-Suppose Maria Lopez is in two teams and Tom Becker is in none:
+Suppose Maria Lopez is in the Sales and Support teams, and Tom Becker was never added to a team:
 
 | fullname | t.name |
 | :-- | :-- |
+| Maria Lopez | Adventure Works |
 | Maria Lopez | Sales |
 | Maria Lopez | Support |
+| Tom Becker | Adventure Works |
 
-Both links are inner, so Tom Becker is left out. Microsoft Learn has [more about many-to-many links](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/join-tables).
+Tom Becker still has a row, because Dataverse [adds every user to the default team](https://learn.microsoft.com/en-us/power-platform/admin/wp-security-cds) of their business unit. In this example, the default team is called Adventure Works.
+
+Microsoft Learn has [more about many-to-many links](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/join-tables).
 
 ## Which one to use
 
