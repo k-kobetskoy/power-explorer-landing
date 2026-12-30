@@ -336,6 +336,7 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
 .prose .joins table { display: table; width: 100%; overflow: visible; font-size: 15px; line-height: 20px; }
 .joins caption { padding-bottom: 6px; text-align: left; font-weight: 500; }
 .prose .joins :is(th, td) { height: 38px; padding: 0 12px 0 0; }
+.prose .joins td { padding-block: 5px; }
 .prose .joins :is(th, td):last-child { padding-right: 0; }
 .prose .joins th { font: 13px var(--mono); color: var(--muted); }
 .prose .joins th:last-child:not(.joins-result th) { font-family: var(--body); font-size: 14px; }
@@ -345,7 +346,10 @@ code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none;
 .joins .mark i { display: inline-flex; gap: 3px; }
 .joins .mark b { width: 8px; height: 8px; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--accent); }
 .joins .mark b.no { border-color: var(--track); background: none; }
-@media (forced-colors: active) { .joins-options input:checked + span { outline: 2px solid Highlight; } }
+@media (forced-colors: active) {
+  .joins-options input:checked + span { outline: 2px solid Highlight; }
+  .joins .mark b:not(.no) { background: CanvasText; }
+}
 /* Here and not in the rule for .btn: that one is above and would lose to the transition of this section */
 @media (prefers-reduced-motion: reduce) { .joins-options span { transition: none; } }
 .prose .joins-why { min-height: 54px; margin-top: 16px; padding: 0 24px; max-width: 748px; font-size: 17px; line-height: 27px; }

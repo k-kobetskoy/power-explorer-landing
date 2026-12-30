@@ -19,14 +19,35 @@ const accountsWhere = (hasContact) =>
 /** A contact has an id as long as it exists, so `contactid null` inside a link leaves none to match */
 const withoutId = contacts.filter((contact) => contact.name === null);
 
-/** `linked` are the contacts that the link can match, `rows` is what the query returns */
+const NO_ID = 'attribute="contactid" operator="null"';
+
+/**
+ * `linkType` and `conditions` are what the XML must say for these rows,
+ * `linked` are the contacts that the link can match, `rows` is what the query returns
+ */
 const rules = {
-  'inner': { linked: contacts, rows: () => inner(contacts) },
-  'outer': { linked: contacts, rows: () => outer(contacts) },
-  'outer-null': { linked: contacts, rows: () => outer(contacts).filter(([, contact]) => contact === null) },
-  'null-in-link': { linked: withoutId, rows: () => outer(withoutId) },
-  'any': { linked: contacts, rows: () => accountsWhere(true) },
-  'not-any': { linked: contacts, rows: () => accountsWhere(false) },
+  'inner': { linkType: 'inner', conditions: [], linked: contacts, rows: () => inner(contacts) },
+  'outer': { linkType: 'outer', conditions: [], linked: contacts, rows: () => outer(contacts) },
+  'outer-null': {
+    linkType: 'outer',
+    conditions: [`in the main filter: entityname="c" ${NO_ID}`],
+    linked: contacts,
+    rows: () => outer(contacts).filter(([, contact]) => contact === null),
+  },
+  'null-in-link': { linkType: 'outer', conditions: [`in the link: ${NO_ID}`], linked: withoutId, rows: () => outer(withoutId) },
+  'any': { linkType: 'any', conditions: [], linked: contacts, rows: () => accountsWhere(true) },
+  'not-any': { linkType: 'not any', conditions: [], linked: contacts, rows: () => accountsWhere(false) },
+};
+
+/** The parts of a query that decide its rows: the link type, and each condition with its place */
+const readXml = (xml) => {
+  const link = xml.match(/<link-entity [^>]*\/>|<link-entity [\s\S]*<\/link-entity>/);
+  const inLink = (index) => index > link.index && index < link.index + link[0].length;
+  return {
+    linkTypes: [...xml.matchAll(/link-type="([^"]*)"/g)].map(([, type]) => type),
+    conditions: [...xml.matchAll(/<condition (.*?) \/>/g)]
+      .map((found) => `${inLink(found.index) ? 'in the link' : 'in the main filter'}: ${found[1]}`),
+  };
 };
 
 const matched = (linked) =>
@@ -48,6 +69,11 @@ describe('the example of joins', () => {
   });
 
   for (const item of cases) {
+    it(`has the query that gives the rows of "${item.label}"`, () => {
+      const { linkType, conditions } = rules[item.id];
+      assert.deepEqual(readXml(item.xml), { linkTypes: [linkType], conditions });
+    });
+
     it(`shows the rows and the matched contacts of "${item.label}"`, () => {
       const rule = rules[item.id];
       assert.deepEqual(sorted(item.rows), sorted(rule.rows()));
