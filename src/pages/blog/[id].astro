@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ArticleBody from '../../components/JoinExample/ArticleBody.astro';
 import { getPosts, isoDate, longDate } from '../../components/Blog/posts';
 
 export async function getStaticPaths() {
@@ -21,7 +22,7 @@ const { Content } = await render(post);
 				<h1>{post.data.title}</h1>
 			</header>
 			<div class="prose">
-				<Content />
+				<ArticleBody postId={post.id}><Content /></ArticleBody>
 			</div>
 			<div class="article-end">
 				<a class="btn accent" href="/download/">Download Power Explorer</a>

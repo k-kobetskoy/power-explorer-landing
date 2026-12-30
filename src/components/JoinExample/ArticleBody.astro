@@ -1,0 +1,17 @@
+---
+// The text of a post. Markdown cannot hold a component, so a post marks its place with a comment.
+import JoinExample from './JoinExample.astro';
+
+interface Props {
+  postId: string;
+}
+
+const marker = '<!-- join-example -->';
+const parts = (await Astro.slots.render('default')).split(marker);
+if (parts.length > 2) {
+  throw new Error(`Post "${Astro.props.postId}" has ${parts.length - 1} "${marker}" marks. A post can have one.`);
+}
+const [before, after] = parts;
+---
+
+<Fragment set:html={before} />{after !== undefined && <><JoinExample /><Fragment set:html={after} /></>}

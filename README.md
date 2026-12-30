@@ -65,6 +65,8 @@ All five fields are required. The newest date comes first, on the home page too,
 
 To show an image that `src/images/home/` already has, link to it (`../../images/home/totals.webp`) and do not copy it: Astro merges identical files, and a copy can remove the original from the built home page.
 
+To show the interactive example of joins (`src/components/JoinExample/`), put `<!-- join-example -->` on a line of its own between two paragraphs, with an empty line on both sides. A post can have one such mark: a second one fails the build.
+
 ## License
 
 The source code, texts and images of this site are published for reading only. See [LICENSE](LICENSE).
