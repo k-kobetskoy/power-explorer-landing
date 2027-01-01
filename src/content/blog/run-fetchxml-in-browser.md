@@ -134,7 +134,6 @@ You do not have to start from XML. Select a row in the tree and use the buttons 
 ### What it does not do
 
 - It does not change records or save views in Dataverse.
-- It loads a large result page by page, when you click **Load more**.
 - It does not run in Firefox or Safari. On a Mac, see [what works for FetchXML on macOS](/blog/fetchxml-on-mac/).
 
 ## Which one to use

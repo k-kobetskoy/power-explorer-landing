@@ -48,7 +48,7 @@ The query now looks like this:
 
 ## 3. Get all the rows, not only the first page
 
-Dataverse returns [at most 5,000 rows at a time](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/page-results) from a standard table. **Load all** reads the other pages for you. It pauses after every 50,000 rows, because more rows can slow the app down, and you can stop it at any time.
+Dataverse returns [at most 5,000 rows at a time](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/fetchxml/page-results) from a standard table. **Load all** reads the other pages for you. It pauses after every 50,000 rows, because more rows can slow the app down, and you can stop it at any time. A query with `top` has no **Load all**: it returns only the number of rows you set.
 
 Then work with the rows in the table:
 
