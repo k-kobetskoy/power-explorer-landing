@@ -106,4 +106,4 @@ This is the only case when a query goes to our server. Queries you run and the r
 
 ## Get it
 
-[Install the extension](https://chromewebstore.google.com/detail/power-explorer/bobfgihhkncpamjefmmncmmafopemgch) from the Chrome Web Store, also for Edge, or [download the app](/download/) for Windows or macOS. It is free, also at work.
+[Install the extension](https://chromewebstore.google.com/detail/power-explorer/bobfgihhkncpamjefmmncmmafopemgch) from the Chrome Web Store, also for Edge, or [download the app](/download/) for Windows or macOS.
